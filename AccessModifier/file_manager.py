@@ -1,65 +1,25 @@
-from file_manager import FileManager
+class FileManager:
+    # TODO: Implement the public method read_file(filename) that returns "Reading [filename]"
+    # The method should take a filename parameter and return a formatted string
+    def read_file(self,filename):
+        return f'Reading {filename}'
+    # TODO: Implement the protected method _check_permissions(filename) that returns "Checking permissions for [filename]"
+    # Protected methods in Python are denoted by a single underscore prefix
+    # They are still accessible outside the class but indicate they're intended for internal use
+    def _check_permissions(self,filename):
+        return f"Checking permissions for {filename}"
+    # TODO: Implement the private method __decrypt_content(content) that returns "Decrypted: [content]"
+    # Private methods in Python are denoted by double underscore prefix
+    # They are name-mangled to prevent accidental access from outside the class
+    def __decrypt_content(self,content):
+        return f"Decrypted: {content}"
+    # TODO: Implement the public method get_file_content(filename) that:
+    # 1. First calls the protected method _check_permissions(filename)
+    # 2. Creates a content string with format "Content of [filename]"
+    # 3. Calls the private method __decrypt_content(content) and returns its result
+    def get_file_content(self,filename):
+        self._check_permissions(filename)
+        content=f"Content of {filename}"
+        result=self.__decrypt_content(content)
+        return result
 
-# Comprehensive test case handler
-test_case = input()
-
-if test_case == "basic_test":
-    # Create a FileManager instance
-    manager = FileManager()
-    # Call the read_file method
-    print(manager.read_file("example.txt"))
-    # Call the get_file_content method
-    print(manager.get_file_content("example.txt"))
-
-elif test_case == "protected_access":
-    # Create a FileManager instance
-    manager = FileManager()
-    # Try to call the protected method
-    # Protected methods are accessible but intended for internal use
-    print(manager._check_permissions("example.txt"))
-    print("Note: Protected methods are accessible but intended for internal use only")
-
-elif test_case == "private_access":
-    # Create a FileManager instance
-    manager = FileManager()
-    try:
-        # Try to call the private method directly
-        print(manager.__decrypt_content("some content"))
-    except AttributeError as e:
-        print(f"Error: {e}")
-        print("Private methods are name-mangled and cannot be accessed directly")
-    
-    # Access using name-mangled form
-    print(manager._FileManager__decrypt_content("some content"))
-    print("Note: Accessed private method using name-mangled form")
-
-elif test_case == "method_chaining":
-    # Create a FileManager instance
-    manager = FileManager()
-    # Demonstrate how get_file_content internally calls both protected and private methods
-    print("Calling get_file_content which internally uses protected and private methods:")
-    print(manager.get_file_content("example.txt"))
-
-elif test_case == "multiple_files":
-    # Create a FileManager instance
-    manager = FileManager()
-    # Process multiple files
-    files = ["document.txt", "image.jpg", "data.csv"]
-    
-    for file in files:
-        print(f"\
-Processing {file}:")
-        print(manager.read_file(file))
-        print(manager.get_file_content(file))
-
-elif test_case == "name_mangling":
-    # Create a FileManager instance
-    manager = FileManager()
-    # Demonstrate name mangling
-    print("Python's name mangling for private methods:")
-    print("Attempting direct access would fail with AttributeError")
-    print("Using mangled name:")
-    print(manager._FileManager__decrypt_content("private data"))
-    print("\
-Name mangling is Python's mechanism to prevent accidental access")
-    print("It renames __method to _ClassName__method internally")
